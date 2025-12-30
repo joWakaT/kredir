@@ -25,7 +25,7 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
         h1 {
-            color: #ff69b4; /* Ein "heißes" Pink als Akzent */
+            color: #ff69b4; 
             font-size: 2.5rem;
             margin-bottom: 15px;
         }
@@ -50,7 +50,7 @@
             transition: all 0.3s ease;
         }
         .btn-yes {
-            background-color: #d9006c; /* Stärkeres Pink/Rot */
+            background-color: #d9006c;
             color: white;
             border: none;
         }
@@ -66,33 +66,61 @@
         .btn-no:hover {
             background-color: #888;
         }
+
+        /* Rickroll Styling */
+        #rickroll-container {
+            display: none; /* Standardmäßig versteckt */
+            margin-top: 20px;
+        }
+        #rickroll-container img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>Achtung! 18+</h1>
-        <p>
-            Du bist dabei, auf **FetLife.com** weitergeleitet zu werden. 
-            Diese Webseite enthält explizite Inhalte nur für Erwachsene.
-        </p>
-        <p>
-            <strong>Möchtest du wirklich fortfahren?</strong>
-        </p>
-        <div class="buttons">
-            <button class="btn btn-no" onclick="goBack()">Nein, bring mich zurück</button>
-            
-            <a href="https://fetlife.com" class="btn btn-yes">Ja, ich bin über 18</a>
+    <div class="container" id="main-content">
+        <div id="warning-text">
+            <h1>Achtung! 18+</h1>
+            <p>
+                Du bist dabei, auf **FetLife.com** weitergeleitet zu werden. <br>
+                Diese Webseite enthält explizite Inhalte nur für Erwachsene.
+            </p>
+            <p>
+                <strong>Möchtest du wirklich fortfahren?</strong>
+            </p>
+            <div class="buttons">
+                <button class="btn btn-no" onclick="triggerRickroll()">Nein, bring mich zurück</button>
+                <a href="https://fetlife.com" class="btn btn-yes">Ja, ich bin über 18</a>
+            </div>
+        </div>
+
+        <div id="rickroll-container">
+            <h1>Gute Entscheidung!</h1>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Z6ZXN0bm9mY3ZidHh4M3R1eGZqZnd4eGZqZnd4eGZqZnd4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Vuw9m5wXviFIQ/giphy.gif" alt="Never Gonna Give You Up">
+            <p>Sicherheit geht vor. Wir bringen dich in 5 Sekunden zurück...</p>
         </div>
     </div>
 
     <script>
-        // JavaScript-Funktion, um zur vorherigen Seite zurückzukehren
-        function goBack() {
-            window.history.back();
-            // Als Fallback, falls history.back() nicht funktioniert (z.B. direkt geöffnete Seite)
-            // könntest du stattdessen zu einer sicheren Seite leiten, z.B. google.com
-            // setTimeout(() => { window.location.href = 'https://google.com'; }, 200);
+        function triggerRickroll() {
+            // Verstecke die Buttons und den Warntext
+            document.getElementById('warning-text').style.display = 'none';
+            
+            // Zeige das GIF an
+            document.getElementById('rickroll-container').style.display = 'block';
+
+            // Warte 5 Sekunden (5000ms) und leite dann zurück
+            setTimeout(() => {
+                if (document.referrer) {
+                    window.history.back();
+                } else {
+                    // Fallback zu Google, falls kein Verlauf existiert
+                    window.location.href = 'https://google.com';
+                }
+            }, 5000);
         }
     </script>
 
